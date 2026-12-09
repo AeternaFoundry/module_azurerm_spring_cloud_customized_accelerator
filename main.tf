@@ -33,5 +33,15 @@ resource "azurerm_spring_cloud_customized_accelerator" "spring_cloud_customized_
     }
     url = each.value.git_repository.url
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
