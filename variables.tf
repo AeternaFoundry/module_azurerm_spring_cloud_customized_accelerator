@@ -175,7 +175,7 @@ EOT
         v.accelerator_type == null || (contains(["Accelerator", "Fragment"], v.accelerator_type))
       )
     ])
-    error_message = "must be one of: Accelerator, Fragment"
+    error_message = "must be one of: \"Accelerator\", \"Fragment\""
   }
   validation {
     condition = alltrue([
